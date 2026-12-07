@@ -354,7 +354,8 @@ class MLXFlux2KleinTransformer(nn.Module):
         if lora_safetensors is not None:
             with safe_open(str(lora_safetensors), framework="pt", device="cpu") as lf:
                 for k in lf.keys():
-                    lora_sd[k] = lf.get_tensor(k)
+                    nk = k[len("transformer.") :] if k.startswith("transformer.") else k
+                    lora_sd[nk] = lf.get_tensor(k)
 
         def _get_w(f, key: str) -> mx.array:
             w_pt = f.get_tensor(key)

@@ -126,16 +126,20 @@ class XPixelTorchPipeline:
     @staticmethod
     def _merge_lora_inplace(tr: Flux2Transformer2DModel, lora_path: str, scale: float) -> int:
         sd = load_file(lora_path, device="cpu")
+        # Normalize standard diffusers/ComfyUI `transformer.` prefix while remaining compatible with bare keys
+        norm_sd = {(k[len("transformer.") :] if k.startswith("transformer.") else k): v for k, v in sd.items()}
         merged = 0
         with torch.no_grad():
             for name, mod in tr.named_modules():
                 if not (isinstance(mod, torch.nn.Linear) and any(name.endswith(s) for s in DEFAULT_FLUX2_LORA_SUFFIXES)):
                     continue
                 ka, kb = f"{name}.lora_A.weight", f"{name}.lora_B.weight"
-                if ka in sd and kb in sd:
-                    w = mod.weight.data.float() + float(scale) * (sd[kb].float() @ sd[ka].float())
+                if ka in norm_sd and kb in norm_sd:
+                    w = mod.weight.data.float() + float(scale) * (norm_sd[kb].float() @ norm_sd[ka].float())
                     mod.weight.data.copy_(w.to(mod.weight.dtype))
                     merged += 1
+        if merged == 0:
+            raise RuntimeError(f"No compatible FLUX.2 LoRA layers found in {lora_path}")
         return merged
 
     @torch.no_grad()

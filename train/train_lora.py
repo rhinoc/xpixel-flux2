@@ -80,14 +80,14 @@ def inject_lora(transformer: nn.Module, rank: int = 32, alpha: float = 32.0) -> 
     return [t[0] for t in targets]
 
 
-def save_lora(transformer: nn.Module, path: pathlib.Path) -> None:
+def save_lora(transformer: nn.Module, path: pathlib.Path, rank: int = 32) -> None:
     sd = {}
     for name, mod in transformer.named_modules():
         if isinstance(mod, LoRALinear):
-            sd[f"{name}.lora_A.weight"] = mod.lora_A.weight.detach().cpu().to(torch.bfloat16)
-            sd[f"{name}.lora_B.weight"] = mod.lora_B.weight.detach().cpu().to(torch.bfloat16)
+            sd[f"transformer.{name}.lora_A.weight"] = mod.lora_A.weight.detach().cpu().to(torch.bfloat16)
+            sd[f"transformer.{name}.lora_B.weight"] = mod.lora_B.weight.detach().cpu().to(torch.bfloat16)
     path.parent.mkdir(parents=True, exist_ok=True)
-    save_file(sd, str(path))
+    save_file(sd, str(path), metadata={"rank": str(rank), "lora_alpha": str(rank), "format": "diffusers_peft_comfyui"})
 
 
 def apply_input_jitter(
