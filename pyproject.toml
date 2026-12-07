@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xpixel-flux2"
+version = "0.1.0"
+description = "True 1x native pixel-art and transparent RGBA sprite generation on FLUX.2-klein-4B (CUDA & Apple Silicon MLX)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+authors = [{ name = "rhinoc" }]
+keywords = ["pixel-art", "flux2", "lora", "diffusion", "mlx", "transparent", "sprites"]
+dependencies = [
+    "diffusers>=0.36.0",
+    "huggingface-hub>=0.26.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "safetensors>=0.4.5",
+    "torch>=2.4.0",
+]
+
+[project.optional-dependencies]
+mlx = ["mlx>=0.24.0"]
+train = ["accelerate>=1.0.0", "transformers>=4.46.0"]
+
+[project.scripts]
+xpixel = "xpixel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
