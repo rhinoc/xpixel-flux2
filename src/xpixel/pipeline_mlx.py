@@ -32,6 +32,8 @@ from xpixel.pipeline_torch import DEFAULT_HF_REPO, DEFAULT_LORA_FILENAME, DEFAUL
 from xpixel.preprocess import NEUTRAL_MATTE, clean_x_rgba_for_matte
 from xpixel.prompts import build_pixel_prompt, load_prompt_cache
 
+DEFAULT_MLX_Q4_FILENAME = "mlx_4bit_v8_5_1.safetensors"
+
 
 class XPixelMLXPipeline:
     def __init__(
@@ -58,6 +60,20 @@ class XPixelMLXPipeline:
             torch_dtype=torch.bfloat16,
             local_files_only=local_files_only,
         ).to(self.vae_dev).eval()
+
+        # Auto-fetch pre-quantized 2.18 GB 4-bit MLX checkpoint when using default LoRA & scale
+        if (
+            quantized_mlx_path is None
+            and bits == 4
+            and lora_path is None
+            and abs(float(lora_scale) - 1.15) < 1e-6
+        ):
+            try:
+                quantized_mlx_path = hf_hub_download(
+                    hf_repo, DEFAULT_MLX_Q4_FILENAME, local_files_only=local_files_only
+                )
+            except Exception:
+                quantized_mlx_path = None
 
         if quantized_mlx_path is not None and pathlib.Path(quantized_mlx_path).is_file():
             self.transformer = MLXFlux2KleinTransformer.load_quantized(quantized_mlx_path, bits=bits, group_size=64)

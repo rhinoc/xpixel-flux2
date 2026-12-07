@@ -106,4 +106,4 @@ The training dataset is not redistributed, but the full training pipeline is inc
 
 - Code: [Apache-2.0](LICENSE)
 - Base model: `black-forest-labs/FLUX.2-klein-4B` (Apache-2.0)
-- Trained weights on [Hugging Face](https://huggingface.co/rhinoc/xpixel-flux2): CC BY-SA 4.0
+- Trained weights on [Hugging Face](https://huggingface.co/rhinoc/xpixel-flux2): [CC BY-SA 4.0](MODEL_LICENSE.md)

@@ -12,6 +12,7 @@ requires-python = ">=3.10"
 authors = [{ name = "rhinoc" }]
 keywords = ["pixel-art", "flux2", "lora", "diffusion", "mlx", "transparent", "sprites"]
 dependencies = [
+    "accelerate>=1.0.0",
     "diffusers>=0.36.0",
     "huggingface-hub>=0.26.0",
     "numpy>=1.26.0",
@@ -22,7 +23,7 @@ dependencies = [
 
 [project.optional-dependencies]
 mlx = ["mlx>=0.24.0"]
-train = ["accelerate>=1.0.0", "transformers>=4.46.0"]
+train = ["transformers>=4.46.0"]
 
 [project.scripts]
 xpixel = "xpixel.cli:main"

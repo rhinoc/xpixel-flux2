@@ -106,4 +106,4 @@ python server/app.py --host 127.0.0.1 --port 7870
 
 - 源码：[Apache-2.0](LICENSE)
 - 底座模型：`black-forest-labs/FLUX.2-klein-4B`（Apache-2.0）
-- [Hugging Face](https://huggingface.co/rhinoc/xpixel-flux2) 发布的训练权重：CC BY-SA 4.0
+- [Hugging Face](https://huggingface.co/rhinoc/xpixel-flux2) 发布的训练权重：[CC BY-SA 4.0](MODEL_LICENSE.md)
