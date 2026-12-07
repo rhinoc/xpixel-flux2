@@ -8,7 +8,7 @@ English | [简体中文](README.zh-CN.md)
 
 Turn any image—photos, 3D renders, anime illustrations, or flat vectors—into **true 1x native pixel art** with **native hard-edged transparent RGBA support**, powered by a lightweight LoRA (~92 MB) on `FLUX.2-klein-4B`.
 
-> Part of the [Xprite](https://xprite.cc) ecosystem · [Weights on Hugging Face](https://huggingface.co/rhinoc/xpixel-flux2) · [Technical Write-up](https://outtascope.com/writing/flux2-pixel-art-lora/)
+> Part of the [Xprite](https://xprite.cc) ecosystem | [Weights on Hugging Face](https://huggingface.co/rhinoc/xpixel-flux2) | [Technical Write-up](https://outtascope.com/writing/flux2-pixel-art-lora/)
 
 ![Showcase across subjects, sizes, and transparent RGBA sprites](assets/showcase.svg)
 

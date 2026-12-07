@@ -8,7 +8,7 @@
 
 基于 `FLUX.2-klein-4B` 训练的轻量级图生像素画 LoRA（仅 ~92 MB），可将照片、3D 渲染、二次元立绘、扁平矢量等任意输入转化为**严格 1× 真像素画**，并原生支持**干净透明通道（RGBA）**输出。
 
-> [Xprite](https://xprite.cc) 生态项目 · [Hugging Face 权重仓](https://huggingface.co/rhinoc/xpixel-flux2) · [完整训练与踩坑博客](https://outtascope.com/zh/writing/flux2-pixel-art-lora/)
+> [Xprite](https://xprite.cc) 生态项目 | [Hugging Face 权重仓](https://huggingface.co/rhinoc/xpixel-flux2) | [完整训练与踩坑博客](https://outtascope.com/zh/writing/flux2-pixel-art-lora/)
 
 ![不同题材、尺寸与透明通道的实测效果展示](assets/showcase.svg)
 
