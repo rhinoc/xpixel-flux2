@@ -5,15 +5,15 @@
   .t-sub { fill: #5a616c; font-size: 10.6px; }
   .arr { stroke: #78828e; stroke-width: 1.4; fill: none; }
   .arr-head { stroke: #78828e; stroke-width: 1.3; fill: none; }
-  .chk-a { fill: #cfd6df; }
-  .chk-b { fill: #f4f6f9; }
+  .chk-a { fill: #8e97a4; }
+  .chk-b { fill: #bac2cc; }
   .pix { image-rendering: pixelated; image-rendering: crisp-edges; }
   @media (prefers-color-scheme: dark) {
     .t-sub { fill: #9da4af; }
     .arr { stroke: #8b95a2; }
     .arr-head { stroke: #8b95a2; }
-    .chk-a { fill: #1c2026; }
-    .chk-b { fill: #343c48; }
+    .chk-a { fill: #2b313b; }
+    .chk-b { fill: #465060; }
   }
 </style>
 <defs>
